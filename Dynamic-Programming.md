@@ -4,7 +4,7 @@ Dynamic Programming is commonly used to solve the problems of multi-stage decisi
 
 The basic idea of the dynamic programming algorithm is to decompose the problem into several interconnected sub-problems. We solve the sub-problems at first and then use the answers of the sub-problems to get the answer of the very original problem. For the repeated sub-problems, we solve it at the first time and save the answer. When we meet the problems again, we refer to the answers saved to avoid calculating repeatedly. In the dynamic programming algorithm, the solution is viewed as the result of a series of decisions. In addition, we also need to figure out if there is an optimal decision sub-sequence in each optimal decision sequence, this is to find out whether this problem has the optimal sub-structure properties.
 
-## The Requirement of Dynamic Programming  
+### The Requirement of Dynamic Programming  
 Generally speaking, when we need to determine whether a problem needs to be solved by dynamic programming, we always observe and analyze whether the problem satisfies the following conditions.
 
 ###The Sub-problem overlapping     
