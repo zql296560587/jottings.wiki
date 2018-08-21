@@ -10,8 +10,8 @@ Some people may not understand the concept of linked list. Now we could image th
 
 `typedef struct LinkList`  
 `{`  
-	`int Element;`  
-	`LinkList * next;`  
+	 `int Element;`  
+	 `LinkList * next;`  
 `}LinkList;`  
 
 ## List Initialization
@@ -20,44 +20,45 @@ Before any operation of a list, we should initialize a linked list at first. Thi
 
 To initialize a linked list is to generate a header pointer that refers to a list. Then we could use the pointer to operate the linked list. In this condition, we should apply some space from the memory to hold one node using the function ‘malloc’. And return this header pointer of the new linked list to the main function. In this paper, we just give an example of generating a pointer refers to the first element. Here is the details.
 
-`linklist *  List_init()`
+`linklist *  List_init()`  
 `{`
-	`linklist *HeadNode= (linklist *)malloc(sizeof(linklist));`
-	`if(HeadNode == NULL)`
+	`linklist *HeadNode= (linklist *)malloc(sizeof(linklist));`  
+	`if(HeadNode == NULL)`  
 	`{`
-		`printf("Error in malloc memory.\n ");`
-		`return HeadNode;`
-	`}`
-	`HeadNode->Element = 0;`
-	`HeadNode->next = NULL;`
-	`return HeadNode;`
-`}`
+		`printf("Error in malloc memory.\n ");`  
+		`return HeadNode;`  
+	`}`  
+	`HeadNode->Element = 0;`  
+	`HeadNode->next = NULL;`  
+	`return HeadNode;`  
+`}`  
 
 Certainly ,there are many ways to initialize a list, we don’t list them all in this paper. And here we also show you some more about other concepts: header pointer and header node. In a header pointer, there is only an address. But in a header node, there is data of this node apart from a pointer.
 
 The Header pointer also called the name of a linked list. The header node is created for conveniently managing the list. It is the precursor of the first element node and the data section is always meaningless. In some conditions, the data section could be used to mark the length of the list. Generally speaking, the pointer of the list is header pointer. But recently, I have found a programmer web called ‘leetcode’, the questions on this website always use the first element node instead of header node as the first node.
 
-The picture shows the relationship between header pointer, header node and the first element node.  
+The picture shows the relationship between header pointer, header node and the first element node.    
+![](https://github.com/zql296560587/LeetCode/blob/master/4.PNG)  
 
 ## Linked List Creation
 To create a linked list is to store the existed data in linked list struct. This paper uses the simplest way to illustrate, we take the array as the input to create a linked list. This progress can also be described as storing the data onto continuous memory space from the discontinuous space, and linking each node by a pointer. 
 In this example, we use the first element in array to assign the first element node in the list. Then create new nodes attached after the first element node to hold the other elements of the input array. Here is the example:
 
-`void CreatList(linklist *HeadNode,int *InData,int DataNum)`
-`{`
-	`int i = 0;`
-	`linklist *CurrentNode = (linklist *) HeadNode;`
-	`for(i = 0;i<DataNum;i++)`
-	`{`
-		`CurrentNode->Element = InData[i];`
-		`if(i< DataNum-1)// in order that there are no redundant nodes`
-		`{`
-			`CurrentNode->next =(linklist *)malloc(sizeof(linklist));`
-			`CurrentNode = CurrentNode->next;`
-		`}`
-	`}`
-	`CurrentNode->next = NULL;`
-`}`
+`void CreatList(linklist *HeadNode,int *InData,int DataNum)`  
+`{`  
+	`int i = 0;`  
+	`linklist *CurrentNode = (linklist *) HeadNode;`  
+	`for(i = 0;i<DataNum;i++)`  
+	`{`  
+		`CurrentNode->Element = InData[i];`  
+		`if(i< DataNum-1)// in order that there are no redundant nodes`  
+		`{`  
+			`CurrentNode->next =(linklist *)malloc(sizeof(linklist));`  
+			`CurrentNode = CurrentNode->next;`  
+		`}`  
+	`}`  
+	`CurrentNode->next = NULL;`  
+`}`  
 
 In this function, we create a pointer variable ‘CurrentNode’ to represent the node that we used currently. At first of this function, we refer the ‘CurrentNode’ to the first element node ‘HeadNode’. Then assign the element in array to ‘CurrentNode’. After this step, we create a new node in order to hold the next element in array. And also make the ‘CurrentNode’ point to the new created node. For we have the first element node before enter this function, so we should not create the last node in this loop. In this example, we give a condition(i< DataNum-1) to determine whether we should create a new node in case there are redundant nodes.
 
@@ -73,49 +74,49 @@ Imaging there are many nodes named A1,A2,A3,A4… in a linked list. When we are 
 
 The code of inserting node is showed below.
 
-`bool InsertList(linklist *HeadNode,int LocateIndex,int InData)`
-`{`
-	`int i=1;// there is a headnode before this function`
-	`linklist *CurrentNode= (linklist *) HeadNode;`
-	`//make CurrentNode to point to the previous one of the node to insert（index -1）`
-	`while(CurrentNode && i<LocateIndex-1)`
-	`{`
-		`CurrentNode = CurrentNode->next;`
-		`i++;`
-	`}`
-	`linklist *NodeToInsert =(linklist*)malloc(sizeof(linklist));`
-	`if(NodeToInsert == NULL)`
-	`{`
-		`printf("Error in malloc memory.\n ");`
-		`return ERROR;`
-	`}`
-	`NodeToInsert->Element = InData;`
-	`NodeToInsert->next = CurrentNode->next;`
-	`CurrentNode->next = NodeToInsert;`
-	`return OK;`
-`}`
+`bool InsertList(linklist *HeadNode,int LocateIndex,int InData)`  
+`{`  
+	`int i=1;// there is a headnode before this function`  
+	`linklist *CurrentNode= (linklist *) HeadNode;`  
+	`//make CurrentNode to point to the previous one of the node to insert（index -1）`  
+	`while(CurrentNode && i<LocateIndex-1)`  
+	`{`  
+		`CurrentNode = CurrentNode->next;`  
+		`i++;`  
+	`}`  
+	`linklist *NodeToInsert =(linklist*)malloc(sizeof(linklist));`  
+	`if(NodeToInsert == NULL)`  
+	`{`  
+		`printf("Error in malloc memory.\n ");`  
+		`return ERROR;`  
+	`}`  
+	`NodeToInsert->Element = InData;`  
+	`NodeToInsert->next = CurrentNode->next;`  
+	`CurrentNode->next = NodeToInsert;`  
+	`return OK;`  
+`}`  
 
 ### Delete Nodes from linked list
 
 The function to delete nodes is corresponding to inserting nodes to a list. To delete a node can be divided into deleting nodes on specified position and deleting nodes which are specified value. The principle of deleting is to locate the position at first, and then link the poster node to the previous node’s next pointer. In this way ,the current node is separated from the list.
 
-`bool DeleteList(linklist * HeadNode,int index, int * DataToDel)`
-`{`
-	`int i = 1;`
-	`linklist *CurrentNode  = HeadNode;	`
-	`linklist *NodeToDelete;`
-	`//make CurrentNode to point to the previous one of the node to delete（index -1）`
-	`while(CurrentNode && i<index-1)`
-	`{`
-		`CurrentNode = CurrentNode->next;`
-		`i++;`
-	`}`
-	`NodeToDelete = CurrentNode->next;`
-	`*DataToDel = NodeToDelete->Element;`
-	`CurrentNode->next = NodeToDelete->next;`
-	`free(NodeToDelete);`
-	`return OK;`
-`}`
+`bool DeleteList(linklist * HeadNode,int index, int * DataToDel)`  
+`{`  
+	`int i = 1;`  
+	`linklist *CurrentNode  = HeadNode;`  
+	`linklist *NodeToDelete;`  
+	`//make CurrentNode to point to the previous one of the node to delete（index -1）`  
+	`while(CurrentNode && i<index-1)`  
+	`{`  
+		`CurrentNode = CurrentNode->next;`  
+		`i++;`  
+	`}`  
+	`NodeToDelete = CurrentNode->next;`  
+	`*DataToDel = NodeToDelete->Element;`  
+	`CurrentNode->next = NodeToDelete->next;`  
+	`free(NodeToDelete);`  
+	`return OK;`  
+`}`  
 
 Why do we rebuild a new pointer ‘NodeToDelete’ to mark the current node? It is because after we use the expression ‘CurrentNode ->next = CurrentNode ->next->next’ to separate the node to be deleted. We also should set the space of deleted node free. So we mark the address of the current node before deleting in order that we could set the space free after the operation. 
 
@@ -124,18 +125,18 @@ Why do we rebuild a new pointer ‘NodeToDelete’ to mark the current node? It 
 To get the length of a list has the same operation with traversing a list. To traverse a linked list is to visit every node of this list. Get length is to traverse the list and return the number of nodes traversed.
 Here is the code of getting the length of a list.
 
-`int GetListLength(linklist *HeadNode)`
-`{`
+`int GetListLength(linklist *HeadNode)`  
+`{`  
 
-	`int ListLength = 0;`
-	`linklist *CurrentNode= (linklist *) HeadNode;`
-	`while(CurrentNode)// the CurrentNode could not be tail`
-	`{`
-		`ListLength++;`
-		`CurrentNode = CurrentNode->next;	//point to the next node`
-	`}`
-	`return ListLength;`
-`}`
+	`int ListLength = 0;` 
+	`linklist *CurrentNode= (linklist *) HeadNode;`  
+	`while(CurrentNode)// the CurrentNode could not be tail`  
+	`{`  
+		`ListLength++;`  
+		`CurrentNode = CurrentNode->next;	//point to the next node`  
+	`}`  
+	`return ListLength;`  
+`}`  
 
 In this function, we can see that there are expressions like'’CurrentNode = CurrentNode ->next’. This means that we move the pointer of ‘CurrentNode’ to the next place(CurrentNode->next). When we call the ‘CurrentNode’ again, it has pointed to the address of the next node. This is called moving nodes backwards.
 ### Get Position of Given Element
@@ -143,22 +144,22 @@ There are also two conditions of getting elements. One of them is to return the 
 The two conditions both need to traverse the list at first. In the first condition, we define a new variable called index to mark the location of each node traversed. When we met the specified node, send back the index of this node. While in the second condition, we just need to accumulate the index. When get the very position, we send back the element of this very node.
 Here is the example of the first condition.
 
-`int LocateElement(linklist * HeadNode,int DataToLocate)`
-`{`
-	`int LocateIndex = 1;`
-	`linklist *CurrentNode= (linklist *) HeadNode;`
-	`while(CurrentNode)`
-	`{`
-		`if(CurrentNode->Element == DataToLocate)`
-		`{`
-			`return LocateIndex; //Get the position and return the value`
-		`}`
-		`CurrentNode = CurrentNode->next;`
-		`LocateIndex++;`
-	`}`
-	`return -1; //if there is no matched node, return -1`
+`int LocateElement(linklist * HeadNode,int DataToLocate)`  
+`{`  
+	`int LocateIndex = 1;` 
+	`linklist *CurrentNode= (linklist *) HeadNode;`  
+	`while(CurrentNode)`  
+	`{`  
+		`if(CurrentNode->Element == DataToLocate)`  
+		`{`  
+			`return LocateIndex; //Get the position and return the value`  
+		`}`  
+		`CurrentNode = CurrentNode->next;`  
+		`LocateIndex++;`  
+	`}` 
+	`return -1; //if there is no matched node, return -1`  
 
-`}`
+`}`  
 
 If we don’t find the matched node in the list, we just return -1 to represent that we failed to get the position of the given element.
 
@@ -166,19 +167,19 @@ If we don’t find the matched node in the list, we just return -1 to represent 
 
 The operation to clear a list can also be called to destroy a list. This also should traverse the linked list at first, and free all the nodes that visited. The code is shown below.
 
-`bool DestroyList(linklist * HeadNode)`
-`{`
-	`linklist *pNext;`
-	`linklist *CurrentNode= (linklist *) HeadNode;`
-	`while(CurrentNode)`
-	`{`
-		`pNext = CurrentNode->next;`
-		`free(CurrentNode);`
-		`CurrentNode = pNext;`
-	`}`
-	`HeadNode->next = NULL;`
-	`return OK;`
-`}`
+`bool DestroyList(linklist * HeadNode)`  
+`{`  
+	`linklist *pNext;`  
+	`linklist *CurrentNode= (linklist *) HeadNode;`  
+	`while(CurrentNode)`  
+	`{`  
+		`pNext = CurrentNode->next;`  
+		`free(CurrentNode);`  
+		`CurrentNode = pNext;`  
+	`}`  
+	`HeadNode->next = NULL;`  
+	`return OK;`  
+`}`  
 
 ### Reverse the Linked List
 
@@ -192,26 +193,26 @@ After the first big step of reverse, we should judge whether the current node is
 
 Here is the code of reverse.
 
-`linklist * ListRotate(linklist * HeadNode)`
-`{`
-	`linklist* current,*pNext,*pPrev;`
-	`pPrev = (linklist*)malloc(sizeof(linklist));`
-	`if(pPrev == NULL)`
-	`{`
-		`printf("Error in malloc memory.\n");`
-		`return ERROR;`
-	`}`
-	`pPrev->next = HeadNode;`
-	`current = HeadNode;`
-	`while(current->next)`
-	`{`
-		`pNext = current->next;`
-		`current->next = pNext->next;`
-		`pNext->next = pPrev->next;`
-		`pPrev->next = pNext;`
-	`}`
-	`return pPrev->next;`
-`}`
+`linklist * ListRotate(linklist * HeadNode)`  
+`{`  
+	`linklist* current,*pNext,*pPrev;`  
+	`pPrev = (linklist*)malloc(sizeof(linklist));`  
+	`if(pPrev == NULL)`  
+	`{`  
+		`printf("Error in malloc memory.\n");`  
+		`return ERROR;`  
+	`}`  
+	`pPrev->next = HeadNode;`  
+	`current = HeadNode;`  
+	`while(current->next)`  
+	`{`  
+		`pNext = current->next;`  
+		`current->next = pNext->next;`  
+		`pNext->next = pPrev->next;`  
+		`pPrev->next = pNext;`  
+	`}`  
+	`return pPrev->next;`  
+`}`  
 
 ### Judge Ring or not
 
@@ -223,28 +224,28 @@ In condition that there are two cars in the playground, the slow car can run n m
 
 The function to judge whether there is a ring using fast pointer& slow pointer is shown below.
 
-`bool IsListLoop(linklist *HeadNode)`
-`{`
-	`linklist *pFast,*pSlow;`
-	`pFast = pSlow = HeadNode;`
-	`while(pFast && pSlow)`
-	`{`
-		`pSlow = pSlow->next;`
-		`if(pFast->next)`
-		`{`
-			`pFast = pFast->next->next;`
-		`}`
-		`else`
-		`{`
-			`pFast = pFast->next;`
-		`}`
-		`if(pFast == pSlow)`
-		`{`
-			`return TRUE;`
-		`}`
-	`}`
-	`return FALSE;`
-`}`
+`bool IsListLoop(linklist *HeadNode)`  
+`{`  
+	`linklist *pFast,*pSlow;`  
+	`pFast = pSlow = HeadNode;`  
+	`while(pFast && pSlow)`  
+	`{` 
+		`pSlow = pSlow->next;`  
+		`if(pFast->next)` 
+		`{`  
+			`pFast = pFast->next->next;`  
+		`}`  
+		`else`  
+		`{`  
+			`pFast = pFast->next;`  
+		`}`  
+		`if(pFast == pSlow)`  
+		`{`  
+			`return TRUE;`  
+		`}`  
+	`}`  
+	`return FALSE;`  
+`}`  
 
 This passage has introduced some of the basic operation of linked list,this is also the basis of algorithm.Wish everyone could learn and any problems could be pointed out to me.
 
