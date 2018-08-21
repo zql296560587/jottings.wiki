@@ -1,7 +1,5 @@
-We often encounter such kind of problems in our daily life: their process can be divided into a number of interrelated sub-stages according to the time sequence. In each sub stages, we can draw a conclusion which we call decisions academically. The decision of the whole process is influenced by these decisions of sub stages. This kind of process is called multi-stage decision-making process. 
- 
-Dynamic Programming is commonly used to solve the problems of multi-stage decision-making process. Though it is very difficult and also need lots of skills, it can reduce a lot of unnecessary computation in dealing with these multi-stage decision-making problems.
-
+We often encounter such kind of problems in our daily life: their process can be divided into a number of interrelated sub-stages according to the time sequence. In each sub stages, we can draw a conclusion which we call decisions academically. The decision of the whole process is influenced by these decisions of sub stages. This kind of process is called multi-stage decision-making process.    
+Dynamic Programming is commonly used to solve the problems of multi-stage decision-making process. Though it is very difficult and also need lots of skills, it can reduce a lot of unnecessary computation in dealing with these multi-stage decision-making problems.   
 The basic idea of the dynamic programming algorithm is to decompose the problem into several interconnected sub-problems. We solve the sub-problems at first and then use the answers of the sub-problems to get the answer of the very original problem. For the repeated sub-problems, we solve it at the first time and save the answer. When we meet the problems again, we refer to the answers saved to avoid calculating repeatedly. In the dynamic programming algorithm, the solution is viewed as the result of a series of decisions. In addition, we also need to figure out if there is an optimal decision sub-sequence in each optimal decision sequence, this is to find out whether this problem has the optimal sub-structure properties.
 
 ### The Requirement of Dynamic Programming  
@@ -111,9 +109,9 @@ If some data sequences satisfy both condition 1 and condition 2. For example, ar
 
 In most cases, arrays cannot satisfy both conditions. So, if we meet two arrays who are only satisfy condition 2, the NatureCnt[i] here is not initialized, so we need to give it the maximum as an initial value to ensure that the function min can run correctly.
 
-According to the above analysis, we could accomplish program codding now. According to the design step 3, we should calculate the optimal value from bottom to up. So we can calculate the minimum swap counts from 0 to N. Since the array of 0 members does not need to swap a data, and the formula need the state (i-1) as input. So we assign initial values SwapCnt[0], NatureCnt[0] as 0 and the states of each level system are calculated from 1.
+According to the above analysis, we could accomplish program codding now. According to the design step 3, we should calculate the optimal value from bottom to up. So we can calculate the minimum swap counts from 0 to N. Since the array of 0 members does not need to swap a data, and the formula need the state (i-1) as input. So we assign initial values SwapCnt[0], NatureCnt[0] as 0 and the states of each level system are calculated from 1.  
 
-      `for(i = 1; i < n; i++)`
+  `for(i = 1; i < n; i++)`
 	`{`
 		`NatureCnt[i] = 9999999999;	//give the maxmum if AB don't reach condition 1, `
 		`SwapCnt[i] = 99999999999;	//used in condition 2`
