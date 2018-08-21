@@ -19,7 +19,7 @@ Sub-problem overlapping describes that when we are solving problems top-down, th
 
 Generally speaking, using dynamic programming to solve problems is to find out the optimal solutions. When the problems present sub-problem overlapping property, the optimal solution of the problem can be viewed as the weighting of sub-problems optimal solution. All the optimal solutions of sub-problems will lead to the global optimal, therefore we say this problem has the optimal sub-structure. In other words, the optimal solution of this problem only depends on its optimal solution of sub-problems, the non-optimal solution has no effect on problem solving.
 
-###The Non-Aftereffect property
+### The Non-Aftereffect property
 
 The so-called non-aftereffect property refers to such a nature: once the state of a phase is confirmed, the later process is no longer affected by the prefixes. It is to say, the future has nothing to do with the past, the current state is a complete conclusion of the history.
 
@@ -52,13 +52,13 @@ Explanation:
 Swap A[3] and B[3].  Then the sequences are: A = [1, 3, 5, 7] and B = [1, 2, 3, 4]which are both strictly increasing.
 First of all, we should analyze the problem to determine whether this problem can be solved by dynamic programming. Therefore, we need to judge whether this problem meets the three conditions of dynamic programming
 
-**The Sub-problem overlapping**
+**The Sub-problem overlapping**  
 In this problem, it is required that the n member variable array is increasing after swapped. So, you should ensure that the first n - 1 data is strictly increasing, then the Nth data’s judgment would be much easier. In order to get out minimum swaps of n pieces of data we should find out the minimum swaps of (n – 1) pieces of data, then check the Nth data to determine whether it need to swap or not. In this way, we decompose the problem into several sub-problems to solve, and the states of the sub-problems could influence the states of the next level sub-problems. Now we can see that, this problem has sub-problem overlapping property.
 
-**The Optimization principle**
+**The Optimization principle**  
 Since this problem requires the minimum swaps to make the array strictly increasing after data swaps, so it is also a problem to get the optimal value.
 
-**The Non-Aftereffect property**
+**The Non-Aftereffect property**  
 In this problem, each state of subsystem (such as (n – 1) system) can influence the state of the next level subsystem (such as n system), but the state of level n system could not affect the result of the level (n - 1) system. So this problem meets the requirement of the non-aftereffect property.
 
 Since the problem can be solved according to the idea of dynamic programming, we might as well follow the design steps mentioned before to carry out the answer step by step.
@@ -72,9 +72,9 @@ Since the problem can be solved according to the idea of dynamic programming, we
 4、	For multi-level systems to solve, we need to construct a general expression to indicate the optimal values of all sub- systems. So in this step, we should use the information got in step 3 to construct the optimal solution.
 
 According to the question requirement, after the two sequences swap the corresponding data, the array can finally become strictly increasing. Upon this request, there are two conditions in which the data could swap: the first condition is when A [i-1] < A [i] and B[i-1] < B [i], since the array is increasing, so the arrays have the choice to swap. The second condition is when A[i]> B[i-1] and B[i]> A[i-1], now we have to swap some data to make the two arrays strictly increasing.
-The first condition is easy to understand, when A [i-1] < A [i] and B[i-1] < B [i],the two arrays can choose to swap or not. But the second condition is relatively complex, look at the figure below, assuming that the two line segments represent array A and B. The length of the line segment represents the size of the array members. As the question requests, finally the two arrays are strictly increasing, so the two lines should reach the state that the line on the left is lower than the right line segment after swap. Therefore, to line segment A[i-1], when line segment A[i] on the right is not higher than line segment A[i-1], there must be a condition in which line segment B[i] is higher than line segment A[i-1].
+The first condition is easy to understand, when A [i-1] < A [i] and B[i-1] < B [i],the two arrays can choose to swap or not. But the second condition is relatively complex, look at the figure below, assuming that the two line segments represent array A and B. The length of the line segment represents the size of the array members. As the question requests, finally the two arrays are strictly increasing, so the two lines should reach the state that the line on the left is lower than the right line segment after swap. Therefore, to line segment A[i-1], when line segment A[i] on the right is not higher than line segment A[i-1], there must be a condition in which line segment B[i] is higher than line segment A[i-1].  
 ![](https://github.com/zql296560587/LeetCode/blob/master/2.PNG)  
-Otherwise, when the line A [i] on the right is lower than the line segment A [i – 1], if the segment B [i] also lower than line A [i - 1], this could be seen in picture 2. Though the line segment A [i] is higher than B[i-1],the line segment B [i] in upper part is still lower than A [i - 1]. Thus, no matter how to exchange data, the sequences could not satisfy the requirement that two data arrays are strictly increasing.
+Otherwise, when the line A [i] on the right is lower than the line segment A [i – 1], if the segment B [i] also lower than line A [i - 1], this could be seen in picture 2. Though the line segment A [i] is higher than B[i-1],the line segment B [i] in upper part is still lower than A [i - 1]. Thus, no matter how to exchange data, the sequences could not satisfy the requirement that two data arrays are strictly increasing.  
 ![](https://github.com/zql296560587/LeetCode/blob/master/3.PNG)  
 Therefore, in the premise that two data arrays are strictly increasing after swapped, if A [i] is not greater than A [i-1], there must be a condition that B [i] is greater than A[i-1]. Similarly, in condition that B[i] is not greater than B[i- 1], there must be a condition that A [i] is greater than B [i- 1]. And when A [i] is greater than B [i- 1], B [i] should also bigger than A [i – 1]. This is the reason that we divide this problem into two cases. Now let’s describe the two conditions in details.
 
