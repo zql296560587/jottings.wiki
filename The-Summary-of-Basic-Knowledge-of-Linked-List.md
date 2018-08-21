@@ -10,8 +10,8 @@ Some people may not understand the concept of linked list. Now we could image th
 
         typedef struct LinkList	 
         {  
-	      int Element;
-	      LinkList * next;   
+	        int Element;
+	        LinkList * next;   
         }LinkList;  
  
 ## List Initialization
@@ -20,18 +20,18 @@ Before any operation of a list, we should initialize a linked list at first. Thi
 
 To initialize a linked list is to generate a header pointer that refers to a list. Then we could use the pointer to operate the linked list. In this condition, we should apply some space from the memory to hold one node using the function ‘malloc’. And return this header pointer of the new linked list to the main function. In this paper, we just give an example of generating a pointer refers to the first element. Here is the details.
 
-`linklist *  List_init()`  
-`{`
-	`linklist *HeadNode= (linklist *)malloc(sizeof(linklist));`  
-	`if(HeadNode == NULL)`  
-	`{`
-		`printf("Error in malloc memory.\n ");`  
-		`return HeadNode;`  
-	`}`  
-	`HeadNode->Element = 0;`  
-	`HeadNode->next = NULL;`  
-	`return HeadNode;`  
-`}`  
+        linklist *  List_init()
+        {
+        	linklist *HeadNode= (linklist *)malloc(sizeof(linklist));
+        	if(HeadNode == NULL)
+        	{
+        		printf("Error in malloc memory.\n ");
+        		return HeadNode;
+        	}
+        	HeadNode->Element = 0;
+        	HeadNode->next = NULL;
+        	return HeadNode;
+        }
 
 Certainly ,there are many ways to initialize a list, we don’t list them all in this paper. And here we also show you some more about other concepts: header pointer and header node. In a header pointer, there is only an address. But in a header node, there is data of this node apart from a pointer.
 
