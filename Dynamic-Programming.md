@@ -5,22 +5,28 @@ Dynamic Programming is commonly used to solve the problems of multi-stage decisi
 The basic idea of the dynamic programming algorithm is to decompose the problem into several interconnected sub-problems. We solve the sub-problems at first and then use the answers of the sub-problems to get the answer of the very original problem. For the repeated sub-problems, we solve it at the first time and save the answer. When we meet the problems again, we refer to the answers saved to avoid calculating repeatedly. In the dynamic programming algorithm, the solution is viewed as the result of a series of decisions. In addition, we also need to figure out if there is an optimal decision sub-sequence in each optimal decision sequence, this is to find out whether this problem has the optimal sub-structure properties.
 
 ## The Requirement of Dynamic Programming
+
 Generally speaking, when we need to determine whether a problem needs to be solved by dynamic programming, we always observe and analyze whether the problem satisfies the following conditions.
 
 ###The Sub-problem overlapping
+
 Sub-problems here refer to the sub-stages in the whole process: assuming there are n members of an irregular data sequence, we need to find out the longest increasing subsequence and return the number of the members. For example, the given five data are 2, 6, 3, 9, 8. For the problem is easy to answer, here we use a table to show the optimal solution of sub-stages. Look at the table below, the first line represents the number of data, the second line is the given data and the number of the optimal solution in system- n is in the third line. When there are five data in this system, the largest number of members in increasing sub-systems member is 3, also we could call it S(5). Now look at the oval in the picture, if we call brown system, then the green, blue and other ovals is the sub-system. The problem of sub-system is the so-called sub-problems.
 ![](https://github.com/zql296560587/LeetCode/blob/master/1.PNG)
+
 In this table, we can see that if we want to calculate the optimal solution of the brown system which covers five data, we should get the optimal solution of the dark blue system which has four data in it at first. And then use the maximum data of dark blue system to compare with the fifth data, so as to determine whether or not the fifth data can be placed in the maximum increasing subsequence; when we calculate the optimal solution of the dark blue system, we could start with the green system for the green is a sub-system of the dark blue. Now we can see that the optimal solution of the original system can be indirectly calculated from its sub-systems.
 
 Sub-problem overlapping describes that when we are solving problems top-down, the sub-problem is not always a new problem, some of the sub-problems will be repeatedly computed many times. Dynamic programming algorithm uses the sub-problem overlapping property, it just calculate once for each sub-problem, and then the calculated results are stored in a table, when the sub-problems need to be calculated again, we just need to look up the results in the table. Comparing with simple recursive processing, dynamic programming gets a higher efficiency. This paper argues that the sub-problem overlapping property is the basis of dynamic programming, if there are no relevant links between sub-problems, dynamic programming is not suitable to use.
 
 ###The Optimization principle
+
 Generally speaking, using dynamic programming to solve problems is to find out the optimal solutions. When the problems present sub-problem overlapping property, the optimal solution of the problem can be viewed as the weighting of sub-problems optimal solution. All the optimal solutions of sub-problems will lead to the global optimal, therefore we say this problem has the optimal sub-structure. In other words, the optimal solution of this problem only depends on its optimal solution of sub-problems, the non-optimal solution has no effect on problem solving.
 
 ###The Non-Aftereffect property
+
 The so-called non-aftereffect property refers to such a nature: once the state of a phase is confirmed, the later process is no longer affected by the prefixes. It is to say, the future has nothing to do with the past, the current state is a complete conclusion of the history.
 
 ##Steps of Dynamic Programming
+
 When we have determined that the problem needs to be solved by dynamic programming algorithm, we can usually design the dynamic programming algorithm according to the following steps.
 
 1、	Analyze the optimal solution of the problem.
@@ -31,13 +37,10 @@ When we have determined that the problem needs to be solved by dynamic programmi
 Step 1 ~ 3 are the basic steps of solving a dynamic programming problem. In those problems which are only need to compute the optimal value, we just need to accomplish these three basic steps. However, if the problems need to construct the optimal solution, we also need to perform step 4. The optimal solution here is a general expression of the optimal values, it can express the optimal value of any sub-problems. Therefore, we usually need to record more information in step 3 so that we can get enough information to construct optimal solution quickly in step 4.
 
 ##Illustration for Dynamic Programming
+
 Let's illustrate the usage of this algorithm with an example from the Leetcode website. The title of this problem is ‘801.Minimum Swaps To Make Sequences Increasing’ and the source site is ‘https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/description/’. The question is showed in the following.
 
-We have two integer sequences A and B of the same non-zero length.
-
-We are allowed to swap elements A[i] and B[i].  Note that both elements are in the same index position in their respective sequences.
-
-At the end of some number of swaps, A and B are both strictly increasing.  (A sequence is strictly increasing if and only if A[0] < A[1] < A[2] < ... < A[A.length - 1].)
+We have two integer sequences A and B of the same non-zero length.We are allowed to swap elements A[i] and B[i].  Note that both elements are in the same index position in their respective sequences.At the end of some number of swaps, A and B are both strictly increasing.  (A sequence is strictly increasing if and only if A[0] < A[1] < A[2] < ... < A[A.length - 1].)
 
 Given A and B, return the minimum number of swaps to make both sequences strictly increasing.  It is guaranteed that the given input always makes it possible.
 Example:
@@ -73,8 +76,10 @@ Since the problem can be solved according to the idea of dynamic programming, we
 According to the question requirement, after the two sequences swap the corresponding data, the array can finally become strictly increasing. Upon this request, there are two conditions in which the data could swap: the first condition is when A [i-1] < A [i] and B[i-1] < B [i], since the array is increasing, so the arrays have the choice to swap. The second condition is when A[i]> B[i-1] and B[i]> A[i-1], now we have to swap some data to make the two arrays strictly increasing.
 The first condition is easy to understand, when A [i-1] < A [i] and B[i-1] < B [i],the two arrays can choose to swap or not. But the second condition is relatively complex, look at the figure below, assuming that the two line segments represent array A and B. The length of the line segment represents the size of the array members. As the question requests, finally the two arrays are strictly increasing, so the two lines should reach the state that the line on the left is lower than the right line segment after swap. Therefore, to line segment A[i-1], when line segment A[i] on the right is not higher than line segment A[i-1], there must be a condition in which line segment B[i] is higher than line segment A[i-1].
 ![](https://github.com/zql296560587/LeetCode/blob/master/2.PNG)
+
 Otherwise, when the line A [i] on the right is lower than the line segment A [i – 1], if the segment B [i] also lower than line A [i - 1], this could be seen in picture 2. Though the line segment A [i] is higher than B[i-1],the line segment B [i] in upper part is still lower than A [i - 1]. Thus, no matter how to exchange data, the sequences could not satisfy the requirement that two data arrays are strictly increasing.
 ![](https://github.com/zql296560587/LeetCode/blob/master/3.PNG)
+
 Therefore, in the premise that two data arrays are strictly increasing after swapped, if A [i] is not greater than A [i-1], there must be a condition that B [i] is greater than A[i-1]. Similarly, in condition that B[i] is not greater than B[i- 1], there must be a condition that A [i] is greater than B [i- 1]. And when A [i] is greater than B [i- 1], B [i] should also bigger than A [i – 1]. This is the reason that we divide this problem into two cases. Now let’s describe the two conditions in details.
 
 	When A[i-1]<A[i] and B[i-1]<B[i], both groups of data could choose to swap or not to swap.
