@@ -125,18 +125,18 @@ Why do we rebuild a new pointer ‘NodeToDelete’ to mark the current node? It 
 To get the length of a list has the same operation with traversing a list. To traverse a linked list is to visit every node of this list. Get length is to traverse the list and return the number of nodes traversed.
 Here is the code of getting the length of a list.
 
-`int GetListLength(linklist *HeadNode)`  
-`{`  
+`int GetListLength(linklist *HeadNode)`
+`{`
 
-	`int ListLength = 0;` 
-	`linklist *CurrentNode= (linklist *) HeadNode;`  
-	`while(CurrentNode)// the CurrentNode could not be tail`  
-	`{`  
-		`ListLength++;`  
-		`CurrentNode = CurrentNode->next;	//point to the next node`  
-	`}`  
-	`return ListLength;`  
-`}`  
+	`int ListLength = 0;`
+	`linklist *CurrentNode= (linklist *) HeadNode;`
+	`while(CurrentNode)// the CurrentNode could not be tail`
+	`{`
+		`ListLength++;`
+		`CurrentNode = CurrentNode->next;	//point to the next node`
+	`}`
+	`return ListLength;`
+`}`
 
 In this function, we can see that there are expressions like'’CurrentNode = CurrentNode ->next’. This means that we move the pointer of ‘CurrentNode’ to the next place(CurrentNode->next). When we call the ‘CurrentNode’ again, it has pointed to the address of the next node. This is called moving nodes backwards.
 ### Get Position of Given Element
@@ -185,12 +185,12 @@ The operation to clear a list can also be called to destroy a list. This also sh
 
 There are many ways to reverse a list. In this passage, we introduce one way that to move the next node to the back of the head node.
 
-Imaging there are 5 nodes naming head, a1, a2, a3, a4, a5, head is the head node of the list. The way we used to reverse the list is to view a1 as the current node and traverse to the end of the list. Meanwhile, we move the next node to the back of the head node.
-
-During the process of the first move, we need to move a2(the next node of a1) to the back of head. We can see this process in the picture above, we choose a1 as the current node and view the next node as ‘pNext’, then a2 is the pNext = current->next. If we want to move ‘pNext’ to the next of head, we should attach the a3 to the next of a1, it is just like the step 1 in the picture. Then we should move the whole list after head to the back of a2. Then come to the step 3, we should move a2 to the back of head. After the process of the 3 steps, the first big step of reverse is finished. Now the list has become head, a2, a1, a3, a4, a5. It is shown in the picture below.
-
-After the first big step of reverse, we should judge whether the current node is the tail of the list. If not, we could continue the reverse and when the current has moved to the tail of the list. The job of reverse is completed.
-
+Imaging there are 5 nodes naming head, a1, a2, a3, a4, a5, head is the head node of the list. The way we used to reverse the list is to view a1 as the current node and traverse to the end of the list. Meanwhile, we move the next node to the back of the head node.  
+![](https://github.com/zql296560587/LeetCode/blob/master/5.PNG)  
+During the process of the first move, we need to move a2(the next node of a1) to the back of head. We can see this process in the picture above, we choose a1 as the current node and view the next node as ‘pNext’, then a2 is the pNext = current->next. If we want to move ‘pNext’ to the next of head, we should attach the a3 to the next of a1, it is just like the step 1 in the picture. Then we should move the whole list after head to the back of a2. Then come to the step 3, we should move a2 to the back of head. After the process of the 3 steps, the first big step of reverse is finished. Now the list has become head, a2, a1, a3, a4, a5. It is shown in the picture below.  
+![](https://github.com/zql296560587/LeetCode/blob/master/6.PNG)  
+After the first big step of reverse, we should judge whether the current node is the tail of the list. If not, we could continue the reverse and when the current has moved to the tail of the list. The job of reverse is completed.  
+![](https://github.com/zql296560587/LeetCode/blob/master/7.PNG)  
 Here is the code of reverse.
 
 `linklist * ListRotate(linklist * HeadNode)`  
