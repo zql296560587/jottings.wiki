@@ -10,7 +10,7 @@ Some people may not understand the concept of linked list. Now we could image th
 
 `typedef struct LinkList	`  
 `{`  
-	  `int Element;` 
+	  `int Element;`   
 	  `LinkList * next;`    
 `}LinkList;`  
  
