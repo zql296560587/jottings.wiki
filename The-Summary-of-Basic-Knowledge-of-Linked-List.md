@@ -8,11 +8,11 @@ Now, this paper will give you an instruction of linked list. We will use c langu
 
 Some people may not understand the concept of linked list. Now we could image the linked list is lots of nodes that linked together, it is just like the chain in our daily life. There are many nodes in each linked list, also the number could be 0. Each node will have their own space to store data and a pointer which always called next, it is used to refer to the next node. Because the next node is also a linked list type, so the pointer should also be defined as the linked list type. The code below has defined the linked list struct.
 
-      `typedef struct LinkList	`  
-      `{`  
-	        `int Element;`   
-	        `LinkList * next;`    
-      `}LinkList;`  
+        typedef struct LinkList	 
+        {  
+	      int Element;
+	      LinkList * next;   
+        }LinkList;  
  
 ## List Initialization
 
