@@ -4,12 +4,10 @@ Dynamic Programming is commonly used to solve the problems of multi-stage decisi
 
 The basic idea of the dynamic programming algorithm is to decompose the problem into several interconnected sub-problems. We solve the sub-problems at first and then use the answers of the sub-problems to get the answer of the very original problem. For the repeated sub-problems, we solve it at the first time and save the answer. When we meet the problems again, we refer to the answers saved to avoid calculating repeatedly. In the dynamic programming algorithm, the solution is viewed as the result of a series of decisions. In addition, we also need to figure out if there is an optimal decision sub-sequence in each optimal decision sequence, this is to find out whether this problem has the optimal sub-structure properties.
 
-## The Requirement of Dynamic Programming
-
+## The Requirement of Dynamic Programming  
 Generally speaking, when we need to determine whether a problem needs to be solved by dynamic programming, we always observe and analyze whether the problem satisfies the following conditions.
 
-###The Sub-problem overlapping
-
+###The Sub-problem overlapping     
 Sub-problems here refer to the sub-stages in the whole process: assuming there are n members of an irregular data sequence, we need to find out the longest increasing subsequence and return the number of the members. For example, the given five data are 2, 6, 3, 9, 8. For the problem is easy to answer, here we use a table to show the optimal solution of sub-stages. Look at the table below, the first line represents the number of data, the second line is the given data and the number of the optimal solution in system- n is in the third line. When there are five data in this system, the largest number of members in increasing sub-systems member is 3, also we could call it S(5). Now look at the oval in the picture, if we call brown system, then the green, blue and other ovals is the sub-system. The problem of sub-system is the so-called sub-problems.
 ![](https://github.com/zql296560587/LeetCode/blob/master/1.PNG)
 
