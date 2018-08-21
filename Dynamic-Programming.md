@@ -78,8 +78,8 @@ Otherwise, when the line A [i] on the right is lower than the line segment A [i 
 ![](https://github.com/zql296560587/LeetCode/blob/master/3.PNG)  
 Therefore, in the premise that two data arrays are strictly increasing after swapped, if A [i] is not greater than A [i-1], there must be a condition that B [i] is greater than A[i-1]. Similarly, in condition that B[i] is not greater than B[i- 1], there must be a condition that A [i] is greater than B [i- 1]. And when A [i] is greater than B [i- 1], B [i] should also bigger than A [i – 1]. This is the reason that we divide this problem into two cases. Now let’s describe the two conditions in details.
 
-   When A[i-1]<A[i] and B[i-1]<B[i], both groups of data could choose to swap or not to swap.
-   When A [i] > B] [i – 1] and B[i] > A [i - 1], in this condition, there is only one group can swap.
+        When A[i-1]<A[i] and B[i-1]<B[i], both groups of data could choose to swap or not to swap.
+        When A [i] > B] [i – 1] and B[i] > A [i - 1], in this condition, there is only one group can swap.
 
 In these two conditions, we can give an expression of the optimal solution. Since the results of the dynamic programming process for all stages are called states, the expression here also has a high-end name which is called the state equation. We express the result of swaps in two kinds of states: the first state is that the data (i) does not swap and the two sequences become increasing sequence, the minimum swap count needed is nature[i]. Although the i_thdata does not swap, but the previous (i-1) data may have exchanged, so the nature[i] may not be 0. The other state is that the sequences are increasing after the i_th  data is swapped, here we call it swap[i].
 
