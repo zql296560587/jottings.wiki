@@ -53,13 +53,13 @@ The following is the FFT code designed according to Formula 11 and Formula 12. T
        			`}`   
        		`}`   
     	`}`   
-`}`      
+`}`     
 In order to get the serial number for butterfly calculation, we need to rearrange the parameters before FFT computation. This operation is to reverse every binary bit of the number. If we reverse it one bit by one, it would cost lots of time. Then we have thought out an operation according to dynamic programming. Here is the code.   
-`void get_rev(int n)//n is the bit count of binary number`
-`{  `
-    `for(int i=0;i<(1<<n);i++) `
-        `rev[i]=(rev[i>>1]>>1)|((i&1)<<(n-1));`
-`}`   
+`void get_rev(int n)//n is the bit count of binary number`   
+`{  `   
+    `for(int i=0;i<(1<<n);i++) `   
+        `rev[i]=(rev[i>>1]>>1)|((i&1)<<(n-1));`   
+`}`      
 According to the idea of the dynamic programming, every problem can be the solved by the solution of its sub-problem. So we can view a binary number as two parts, the last binary bit of the number is one part and the other bits is the other part. Now the solution of the whole number is the problem, and the solution of former (n -1) bits is the sub-problem. So if we want to get the answer of the problem, we can use the result of the former (n-1) bits. Thus, if we want to reverse a n bits number, we can directly take the last bit to the first position, and then add the reversed (n-1) number, that is the answer.    
 Actually, the reversal of (i >>1) number is a bit different from the reversal of former (i-1) bit. It is because that the binary inversion is based on the bit number. Therefore, the reversal of (i >>1 )number would get an extra ‘0’ compared with the reversal of former (i-1)bit. We need to cut off the extra ‘0’ after reversing and here we apply for the operation right shift to make it.    
 To learn the FFT algorithm, I have experienced a bumpy time. I learned it during my college life, but I didn’t get a comprehensive understanding about it. Recently, I met the concept again, I was confused by the formulas. So, I started to learn it again as it has some benefits for my work. As a engineering method, FFT is a convenient way to simplify and reconstruct the formula. It greatly improves the speed of polynomial multiplication and the DFT. I have read so many blogs on the Internet during the time of learning FFT. The blogs are listed in the reference part below. At last, I will express my sincere thanks to the seniors who have shared their learning experience.   
