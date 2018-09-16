@@ -10,7 +10,7 @@ Now we are going to introduce a method to analyze and deduce by FFT. Firstly we 
 To express more clearly, we'll give the odd and even terms a new name, f(x) and g(x) respectively represent the odd and even terms, then the two polynomials can be showed by Formula 6 and Formula 7.    
    ![](https://github.com/zql296560587/Picture/blob/master/6%207.PNG)   
 If we want to restore this formula, here is the new way to express the polynomial.    
-   ![]https://github.com/zql296560587/Picture/blob/master/8.PNG     
+   ![](https://github.com/zql296560587/Picture/blob/master/8.PNG)   
 Since our thoughts are always trapped in the category of real numbers, now we will introduce a concept of complex domain. Here we call it complex root, which is represented by ω(omega). If there is an equation ω^k=1, then we call ω as ‘k’ times complex root for 1, which is showed by ω_k^n. This is the meaning of unit complex root, while n is an index number. Then all the negative roots are showed according to the angle in counterclockwise order in complex domain. Here is a picture which showed the quadruplicate root in complex domain.    
    ![](https://github.com/zql296560587/Picture/blob/master/11111111.PNG)   
 According to the picture we can get the conclusion that the k times complex root actually equals to dividing the circumference into ‘k’ arcs, and the endpoints between arcs represent k times of complex root. On the other hand, we can get the relationship that ω_4^2=-1=i^2=〖〖(ω〗_4^1)〗^2 from the picture. ω_4^0 is the start point of this circle and also is the intersection of Real axis and the circle. So, no matter how much the k is, ω_k^0 is always means 1. If we want to calculate the〖 ω〗_k^n, we just need to know ω_k^1. Thus, the ω_(k )^1  is usually called units complex root.       
@@ -31,28 +31,28 @@ Therefore, the formula of FFT can be divided into two sections, which are the ar
 The following is the FFT code designed according to Formula 11 and Formula 12. The functions in the code are all calculated based on complex number.   
 `void fft(complex *a,int n,int dft)//n is the number of points`   
 `{`   
-	`int  i = 0, j = 0, k = 0;`   
-	`int step = 0;`   
-	`for(i=0;i<n;i++) if(i<rev[i]) Swap(a[i],a[rev[i]]);`   
-	`for(step=1;step<n;step<<=1) `   
-	`{`   
-		`complex wn;`   
-		`Wn_i(n,1,&wn,dft); //calculate the unit complex root`   
-		`for(j=0;j<n;j+=step<<1)`   
-		`{`   
-			`complex wnk;`   
-			`Wn_i(n,1,&wnk,dft);//calculate the unit complex root`   
-			`for(k=j;k<j+step;k++)`   
-			`{// The butterfly operation`   
-				`complex x=a[k];`   
-				`complex y;`   
-				`c_mul(a[k+step],wnk,&y);`   
-				`c_plus(x,y,&a[k]);`   
-				`c_sub(x,y,&a[k+step]);`   
-				`c_mul(wnk,wn,&wnk);`   
-			`}`   
-		`}`   
-	`}`   
+      	`int  i = 0, j = 0, k = 0;`   
+      	`int step = 0;`   
+   	`for(i=0;i<n;i++) if(i<rev[i]) Swap(a[i],a[rev[i]]);`   
+   	`for(step=1;step<n;step<<=1) `   
+   	`{`   
+       		`complex wn;`   
+       		`Wn_i(n,1,&wn,dft); //calculate the unit complex root`   
+       		`for(j=0;j<n;j+=step<<1)`   
+       		`{`   
+       			`complex wnk;`   
+       			`Wn_i(n,1,&wnk,dft);//calculate the unit complex root`   
+       			`for(k=j;k<j+step;k++)`   
+       			`{// The butterfly operation`   
+       				`complex x=a[k];`   
+	       			`complex y;`   
+       				`c_mul(a[k+step],wnk,&y);`   
+       				`c_plus(x,y,&a[k]);`   
+       				`c_sub(x,y,&a[k+step]);`   
+       				`c_mul(wnk,wn,&wnk);`   
+       			`}`   
+       		`}`   
+    	`}`   
 `}`      
 In order to get the serial number for butterfly calculation, we need to rearrange the parameters before FFT computation. This operation is to reverse every binary bit of the number. If we reverse it one bit by one, it would cost lots of time. Then we have thought out an operation according to dynamic programming. Here is the code.   
 `void get_rev(int n)//n is the bit count of binary number`
