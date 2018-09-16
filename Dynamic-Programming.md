@@ -27,10 +27,10 @@ The so-called non-aftereffect property refers to such a nature: once the state o
 
 When we have determined that the problem needs to be solved by dynamic programming algorithm, we can usually design the dynamic programming algorithm according to the following steps.
 
-1、	Analyze the optimal solution of the problem.
-2、	Define the optimal value recursively.
-3、	Calculate the optimal value of the problem bottom-up.
-4、	Construct the optimal solution according to the information obtained when calculating the optimal value.
+1、	Analyze the optimal solution of the problem.   
+2、	Define the optimal value recursively.    
+3、	Calculate the optimal value of the problem bottom-up.    
+4、	Construct the optimal solution according to the information obtained when calculating the optimal value.    
 
 Step 1 ~ 3 are the basic steps of solving a dynamic programming problem. In those problems which are only need to compute the optimal value, we just need to accomplish these three basic steps. However, if the problems need to construct the optimal solution, we also need to perform step 4. The optimal solution here is a general expression of the optimal values, it can express the optimal value of any sub-problems. Therefore, we usually need to record more information in step 3 so that we can get enough information to construct optimal solution quickly in step 4.
 
