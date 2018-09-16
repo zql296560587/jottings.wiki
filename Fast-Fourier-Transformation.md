@@ -20,13 +20,13 @@ There are also some features about the unit complex root:
 2、	Binary lemma: ω_k^n= ω_(k/2)^(n/2). This lemma will be used in the process of deducing FFT. Look at figure 1, if we divide the circle into two half, then the position of ω_2^1 is just the same as the position ω_4^2. This is what the lemma says.   
 3、	Elimination theorem:  ω_k^(n+k/2)= 〖-ω〗_k^n. Look at the figure 1 again, when the point has cycled half a circle, it get to the position of -1.   
 Now let's substitute the unit complex root for the value of x in the formulas above, the original formula can be expressed by Formula 9.   
-   ![](https://github.com/zql296560587/LeetCode/blob/master/9.PNG)   
+   ![](https://github.com/zql296560587/Picture/blob/master/9.PNG)    
 Then we need to discuss the formula by different values of n for it involves the operation of odd-even items. When 0 <n <k/2 -1, according to the binary lemma, the formula can be transformed into Formula 10.   
-   ![](https://github.com/zql296560587/LeetCode/blob/master/10.PNG)   
+   ![](https://github.com/zql296560587/Picture/blob/master/10.PNG)     
 And while k/2<n +k/2<k -1, the formula is showed by Formula 11.   
-   ![](https://github.com/zql296560587/LeetCode/blob/master/11.PNG)   
+   ![](https://github.com/zql296560587/Picture/blob/master/11.PNG)     
 While using binary lemma and elimination theorem in Formula 11, this formula can be optimized into Formula 12.   
-   ![](https://github.com/zql296560587/LeetCode/blob/master/12.PNG)   
+   ![](https://github.com/zql296560587/Picture/blob/master/12.PNG)   
 Therefore, the formula of FFT can be divided into two sections, which are the areas from 0 to (k/2-1) and k/2 to (k-1). In these two sections, we can get all the values of F(x). In addition, we can get the conclusion that F(x)  is consisted of f(x) and g(x). Thus, f(x) and g(x) can be viewed as the sub-problems of F(x).   
 The following is the FFT code designed according to Formula 11 and Formula 12. The functions in the code are all calculated based on complex number.   
 `void fft(complex *a,int n,int dft)//n is the number of points`   
