@@ -1,3 +1,14 @@
 FFT is short for Fast Fourier Transformation which is a convenient method to accomplish the Fourier Transformation. It is developed for optimizing Discrete Fourier Transform (DFT) algorithm. And it is based on the characters of DFT algorithm such as odd-even, virtual reality properties. Though it has no new discovery for DFT theory, it has made a great contribution to engineering and computation where the DFT is used. We can try to understand FFT in this way: it is a kind of fast algorithm to calculate DFT and IDFT (Inverse Discrete Fourier Transform). This algorithm greatly simplified the time complexity from O(n^2 ) to O(n log⁡n ).    
 How could FFT work out so quickly? Firstly, let’s look at the formula of the DFT. Since the discrete signal is made up by so many points, so the formula can be expressed by Formula 1. While in the case of continuous signals, the operation here is replaced by integration. It is showed in Formula 2. So, we can see that, the integral operation in continuous domain has been replaced with accumulation in the discrete domain. Though the accumulation is relatively simple in complexity of computation, it is still a big job. Thus, DFT is still not commonly used in actual engineering projects. As a result, the predecessors have thought out a new kind of calculation called FFT which is based on the properties of odd even and virtual reality to optimize DFT. In these two formulas ‘k’ and ‘t’ are all the input parameters in time domain while X(k) and F[f(t)] are the FFT result based on ‘k’ and ‘t’.   
-_  F(ω)=F[f(t)]= ∫_(-∞)^∞▒〖f(t)e^(-jωt) dt〗   					 	 	     Formula 2_
+First of all, we need to deduce the formula of the DFT as Formula 3.   
+
+Now, we try to change the expression in another way, then the DFT expression is shown by Formula 4.   
+
+Now we are going to introduce a method to analyze and deduce by FFT. Firstly we will divide the polynomial into two types, the odd terms and the even terms. In order to describe this process more clearly, now we give the polynomial the highest time with 7. So, there will be 8 polynomials to be accumulated, and here is the polynomial after recombination.   
+
+To express more clearly, we'll give the odd and even terms a new name, f(x) and g(x) respectively represent the odd and even terms, then the two polynomials can be showed by Formula 6 and Formula 7.    
+
+If we want to restore this formula, here is the new way to express the polynomial.    
+
+Since our thoughts are always trapped in the category of real numbers, now we will introduce a concept of complex domain. Here we call it complex root, which is represented by ω(omega). If there is an equation ω^k=1, then we call ω as ‘k’ times complex root for 1, which is showed by ω_k^n. This is the meaning of unit complex root, while n is an index number. Then all the negative roots are showed according to the angle in counterclockwise order in complex domain. Here is a picture which showed the quadruplicate root in complex domain.    
+
