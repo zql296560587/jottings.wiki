@@ -6,7 +6,7 @@ First of all, we need to deduce the formula of the DFT as Formula 3.
 Now, we try to change the expression in another way, then the DFT expression is shown by Formula 4.   
    ![](https://github.com/zql296560587/Picture/blob/master/4.PNG)   
 Now we are going to introduce a method to analyze and deduce by FFT. Firstly we will divide the polynomial into two types, the odd terms and the even terms. In order to describe this process more clearly, now we give the polynomial the highest time with 7. So, there will be 8 polynomials to be accumulated, and here is the polynomial after recombination.   
-   ![](https://github.com/zql296560587/LeetCode/blob/master/5.PNG)   
+   ![](https://github.com/zql296560587/Picture/blob/master/5.PNG)   
 To express more clearly, we'll give the odd and even terms a new name, f(x) and g(x) respectively represent the odd and even terms, then the two polynomials can be showed by Formula 6 and Formula 7.    
    
 If we want to restore this formula, here is the new way to express the polynomial.    
